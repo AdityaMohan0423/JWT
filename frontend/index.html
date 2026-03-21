@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NotesApp</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.13.2/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <div class="main">
+      <div class="notes">
+        <h1>Notes</h1>
+        <div class="line"></div>
+        <ul class="noteList">
+          <li>Hello</li>
+        </ul>
+      </div>
+      <div class="createNote">
+        <h2>Add Note</h2>
+        <textarea class="noteInput" name="noteInput" id=""></textarea>
+        <button onclick="addTodo()" class="addNoteBtn">Add Note</button>
+        <div class="message"></div>
+      </div>
+    </div>
+    <script>
+      //add Todo function
+      async function addTodo() {
+        let note_input = document.querySelector(".noteInput");
+        let note_val = note_input.value;
+        note_input.value = "";
+        const res = await axios.post("http://localhost:3000/notes", {
+          note: note_val,
+        });
+        //display message
+        let display_message = document.querySelector(".message");
+        display_message.innerHTML = res.data;
+
+        // setTimeout(() => {
+        //   display_message.innerHTML = "";
+        // }, 2000);
+
+        //geting all notes just after update
+        await getNotes();
+      }
+
+      //get todo function
+      async function getNotes() {
+        let noteList = document.querySelector(".noteList");
+        noteList.innerHTML = "";
+        const res = await axios.get("http://localhost:3000/notes");
+        let notes = res.data;
+
+        notes.forEach((val) => {
+          let new_note = document.createElement("li");
+          new_note.innerHTML = val.note;
+          noteList.appendChild(new_note);
+        });
+      }
+      getNotes();
+    </script>
+  </body>
+</html>

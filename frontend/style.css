@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Datatype:wght@100..900&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Datatype", monospace;
+}
+
+.main {
+  width: 100vw;
+  height: 100vh;
+  padding: 2rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.notes {
+  border: 1px solid black;
+  flex: 2;
+  padding: 2rem;
+}
+
+.createNote {
+  border: 1px solid black;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem 3rem;
+  padding-bottom: 5rem;
+  gap: 1rem;
+}
+.createNote textarea {
+  min-height: 60%;
+  min-height: 12rem;
+  padding: 0.5rem;
+  resize: none;
+}
+.addNoteBtn {
+  height: 2rem;
+}
+.addNoteBtn:hover {
+  cursor: pointer;
+}
+
+.notes .noteList {
+  list-style: decimal;
+  padding: 1rem;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.line {
+  background-color: black;
+  height: 0.1rem;
+}
+
+h2 {
+  text-align: center;
+}
+
+.message {
+  color: rgb(48, 202, 48);
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .main {
+    flex-direction: column;
+  }
+  .createNote {
+    border: 1px solid black;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem 3rem;
+    padding-bottom: 2rem;
+    gap: 1rem;
+  }
+}
